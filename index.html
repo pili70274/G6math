@@ -61,6 +61,21 @@
             box-shadow: 0 1px 0 #115e59;
         }
 
+        .btn-sky {
+            background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 0 #075985, 0 6px 14px rgba(2, 132, 199, 0.3);
+            transition: all 0.15s ease;
+        }
+        .btn-sky:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+        .btn-sky:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #075985;
+        }
+
         /* 選項卡片交互 */
         .option-btn {
             transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -94,16 +109,7 @@
             animation: shake 0.35s ease-in-out;
         }
 
-        @keyframes popScale {
-            0% { transform: scale(0.85); }
-            60% { transform: scale(1.12); }
-            100% { transform: scale(1); }
-        }
-        .animate-pop {
-            animation: popScale 0.35s ease-out forwards;
-        }
-
-        /* 數學分數排版 */
+        /* 數學分數上下排版 */
         .frac {
             display: inline-flex;
             flex-direction: column;
@@ -139,7 +145,7 @@
     <header id="quiz-header" class="hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-2 border-amber-200 shadow-sm">
         <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <!-- 左側：關卡徽章與題號 -->
+                <!-- 左側：回首頁、關卡徽章與題號 -->
                 <div class="flex items-center gap-2">
                     <button id="home-confirm-btn" type="button" title="返回首頁" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-bold transition">
                         🏠
@@ -148,26 +154,23 @@
                         第一關：暖身偵查站
                     </span>
                     <span id="header-progress-text" class="text-xs sm:text-sm font-black text-slate-700">
-                        第 1 / 20 題
+                        第 1 / 25 題
                     </span>
                 </div>
 
                 <!-- 右側：連勝 Combo、即時分數、音效開關 -->
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- 連勝徽章 -->
                     <div id="combo-badge" class="hidden items-center gap-1 bg-orange-100 border border-orange-400 text-orange-800 px-2.5 py-1 rounded-full text-xs sm:text-sm font-black">
                         <span>🔥</span>
                         <span id="combo-text">2 連勝</span>
                     </div>
 
-                    <!-- 分數板 -->
                     <div class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-300 px-3 py-1 rounded-xl">
                         <span class="text-sm">⭐</span>
                         <span class="text-xs text-amber-800 font-bold hidden sm:inline">分數</span>
                         <span id="score-display" class="text-base sm:text-lg font-black text-amber-900 font-mono">0</span>
                     </div>
 
-                    <!-- 音效開關 -->
                     <button id="sound-btn" type="button" aria-label="切換音效" class="p-1.5 sm:px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-sm transition">
                         <span id="sound-icon">🔊</span>
                     </button>
@@ -176,7 +179,7 @@
 
             <!-- 進度條 -->
             <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-500 to-amber-500 rounded-full transition-all duration-300" style="width: 5%"></div>
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-500 to-amber-500 rounded-full transition-all duration-300" style="width: 4%"></div>
             </div>
         </div>
     </header>
@@ -190,7 +193,7 @@
                 <div class="text-center mb-6">
                     <div class="inline-flex items-center gap-2 bg-teal-50 border border-teal-300 text-teal-800 px-4 py-1 rounded-full text-xs sm:text-sm font-bold mb-3">
                         <span>🧭</span>
-                        <span>國小六年級數學・放大、縮小與比例尺</span>
+                        <span>國小六年級數學・放大圖、縮圖與比例尺</span>
                     </div>
                     <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight mb-3">
                         🗺️ 比例尺探險學院
@@ -214,17 +217,17 @@
                             <span>🏆</span>
                             <span>學院計分與 2 次作答機會規則：</span>
                         </div>
-                        <div>• <strong>每題共有 2 次作答機會</strong>（第 1 次答錯提供解題提示，第 2 次答錯公布正確答案）</div>
+                        <div>• <strong>每題共有 2 次作答機會</strong>（第 1 次答錯提供提示，第 2 次答錯公布答案）</div>
                         <div>• 階梯計分：一次就答對 <strong>4 分</strong>｜第 2 次答對 <strong>3 分</strong>｜2 次皆錯 <strong>0 分</strong></div>
                     </div>
                 </div>
 
-                <!-- 開始全關卡挑戰主按鈕 -->
+                <!-- 開始挑戰主按鈕群 -->
                 <div class="text-center mb-8 space-y-3">
-                    <div class="flex flex-wrap items-center justify-center gap-3">
+                    <div>
                         <button id="start-all-btn" type="button" class="btn-adventure rounded-2xl px-7 sm:px-9 py-4 text-lg sm:text-xl font-black inline-flex items-center gap-2.5">
                             <span>🚀</span>
-                            <span>全關卡 25 題完整挑戰</span>
+                            <span>全關卡 25 題完整挑戰（滿分 100）</span>
                         </button>
                     </div>
                     <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
@@ -232,10 +235,10 @@
                             <span>🔢</span>
                             <span>專攻 13 題輸入數字特訓</span>
                         </button>
-                    <!-- 視覺化剩餘作答機會指示器（2 顆能量盾牌） -->
-                    <div id="attempt-indicator" class="inline-flex items-center gap-2 bg-slate-100 border border-slate-300 px-3 py-1 rounded-xl">
-                        <span id="attempt-shields" class="text-sm sm:text-base tracking-tight" aria-label="剩餘機會">🛡️🛡️</span>
-                        <span id="attempt-label" class="text-xs sm:text-sm font-black text-teal-800">剩餘作答機會：2 / 2 次</span>
+                        <button id="start-mcq-btn" type="button" class="btn-sky rounded-xl px-5 py-3 text-sm sm:text-base font-black inline-flex items-center gap-2">
+                            <span>🔘</span>
+                            <span>專攻 12 題選擇題特訓</span>
+                        </button>
                     </div>
                 </div>
 
@@ -289,7 +292,7 @@
 
             <!-- ================= 2. 測驗答題主畫面 ================= -->
             <section id="screen-quiz" class="hidden explorer-card rounded-3xl p-5 sm:p-8 animate-enter">
-                <!-- 題目標題標籤與剩餘試錯機會指示器 -->
+                <!-- 題目標題標籤與剩餘作答機會指示器 -->
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div class="flex flex-wrap items-center gap-2">
                         <span id="q-type-badge" class="inline-flex items-center gap-1 bg-sky-100 text-sky-900 border border-sky-300 text-xs sm:text-sm font-black px-3 py-1 rounded-lg">
@@ -299,10 +302,10 @@
                             【明信片放大判別】
                         </span>
                     </div>
-                    <!-- 視覺化剩餘試錯機會指示器（3 顆能量盾牌） -->
-                    <div id="attempt-indicator" class="inline-flex items-center gap-2 bg-slate-100 border border-slate-300 px-3 py-1 rounded-xl">
-                        <span id="attempt-shields" class="text-sm sm:text-base tracking-tight" aria-label="剩餘機會">🛡️🛡️🛡️</span>
-                        <span id="attempt-label" class="text-xs sm:text-sm font-black text-teal-800">還有 2 次試錯機會</span>
+                    <!-- 視覺化剩餘作答機會指示器（2 顆能量盾牌） -->
+                    <div id="attempt-indicator" class="inline-flex items-center gap-2 bg-teal-50 border border-teal-300 px-3 py-1 rounded-xl">
+                        <span id="attempt-shields" class="text-sm sm:text-base tracking-tight" aria-label="剩餘機會">🛡️🛡️</span>
+                        <span id="attempt-label" class="text-xs sm:text-sm font-black text-teal-800">剩餘作答機會：2 / 2 次</span>
                     </div>
                 </div>
 
@@ -316,15 +319,11 @@
                     <!-- 由 JS 插入對應 SVG -->
                 </div>
 
-                <!-- 試錯階段提醒橫幅（第 1、2 次答錯時顯示，不公布答案） -->
+                <!-- 第 1 次答錯時的試錯提醒橫幅（不公布答案） -->
                 <div id="retry-banner" class="hidden mb-5 rounded-2xl p-4 border-2 animate-enter">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                        <div id="retry-banner-title" class="text-base sm:text-lg font-black flex items-center gap-2">
-                            <!-- 動態填入警示標題 -->
-                        </div>
-                        <span id="retry-banner-badge" class="text-xs font-black px-2.5 py-0.5 rounded-full">
-                            <!-- 剩餘機會標籤 -->
-                        </span>
+                        <div id="retry-banner-title" class="text-base sm:text-lg font-black flex items-center gap-2"></div>
+                        <span id="retry-banner-badge" class="text-xs font-black px-2.5 py-0.5 rounded-full"></span>
                     </div>
                     <div class="bg-white/90 rounded-xl p-3 border border-amber-200/80 text-xs sm:text-sm text-slate-800 leading-relaxed">
                         <strong class="text-amber-800">🧭 解題方向小提示：</strong>
@@ -356,7 +355,7 @@
                             <div id="num-tried-list" class="inline-flex flex-wrap items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-rose-800 bg-rose-100/90 border border-rose-300 px-3 py-1 rounded-xl">
                             </div>
                             <div id="num-dup-warning" class="hidden mt-1.5 text-xs sm:text-sm font-black text-amber-800">
-                                ⚠️ 這個數字剛才試過囉，換一個試試看！（不扣試錯次數）
+                                ⚠️ 這個數字剛才試過囉，換一個試試看！（不扣作答機會）
                             </div>
                         </div>
 
@@ -388,15 +387,11 @@
                     </form>
                 </div>
 
-                <!-- 即時回饋與詳細解析卡片 -->
-                        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 text-center">
-                            <div class="text-xs font-bold text-amber-800">🛠️ 第 2 次答對（3分）</div>
-                            <div id="rep-retry-pass" class="text-lg sm:text-xl font-black text-amber-900 mt-0.5">0 題</div>
-                        </div>
-                        <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3 text-center">
-                            <div class="text-xs font-bold text-rose-800">📖 2次錯公布答案（0分）</div>
-                            <div id="rep-failed" class="text-lg sm:text-xl font-black text-rose-900 mt-0.5">0 題</div>
-                        </div>
+                <!-- 即時回饋與詳細解析卡片（答對或第 2 次答錯時展開） -->
+                <div id="feedback-panel" class="hidden rounded-2xl p-4 sm:p-5 border-2 animate-enter">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div id="feedback-status" class="text-lg sm:text-xl font-black flex items-center gap-2"></div>
+                        <span id="feedback-points" class="text-xs sm:text-sm font-black px-3 py-1 rounded-full"></span>
                     </div>
 
                     <div class="bg-white/90 rounded-xl p-4 border border-slate-200/80 text-slate-800 text-sm sm:text-base leading-relaxed mb-4">
@@ -433,7 +428,7 @@
                 <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto mb-8">
                     <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5">
                         <div class="text-xs font-bold text-amber-800">本關答對</div>
-                        <div id="clear-correct" class="text-xl sm:text-2xl font-black text-amber-950 mt-1">5 / 5 題</div>
+                        <div id="clear-correct" class="text-xl sm:text-2xl font-black text-amber-950 mt-1">6 / 6 題</div>
                     </div>
                     <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-3.5">
                         <div class="text-xs font-bold text-teal-800">本關正確率</div>
@@ -441,7 +436,7 @@
                     </div>
                     <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5">
                         <div class="text-xs font-bold text-sky-800">目前總積分</div>
-                        <div id="clear-total-score" class="text-xl sm:text-2xl font-black text-sky-950 mt-1">28 分</div>
+                        <div id="clear-total-score" class="text-xl sm:text-2xl font-black text-sky-950 mt-1">24 分</div>
                     </div>
                 </div>
 
@@ -486,18 +481,18 @@
                     </div>
                 </div>
 
-                <!-- 試錯作答表現統計（一次答對 / 試錯後答對 / 3次錯誤公布答案） -->
+                <!-- 2 次作答機會表現統計 -->
                 <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mb-4">
                     <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 text-center">
                         <div class="text-xs font-bold text-emerald-800">🎯 一次就答對（4分）</div>
                         <div id="rep-first-try" class="text-lg sm:text-xl font-black text-emerald-900 mt-0.5">0 題</div>
                     </div>
                     <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 text-center">
-                        <div class="text-xs font-bold text-amber-800">🛠️ 試錯後答對（3/2分）</div>
+                        <div class="text-xs font-bold text-amber-800">🛠️ 第 2 次答對（3分）</div>
                         <div id="rep-retry-pass" class="text-lg sm:text-xl font-black text-amber-900 mt-0.5">0 題</div>
                     </div>
                     <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3 text-center">
-                        <div class="text-xs font-bold text-rose-800">📖 3次錯公布答案</div>
+                        <div class="text-xs font-bold text-rose-800">📖 2次錯公布答案（0分）</div>
                         <div id="rep-failed" class="text-lg sm:text-xl font-black text-rose-900 mt-0.5">0 題</div>
                     </div>
                 </div>
@@ -555,7 +550,7 @@
 
     <script>
         /**
-         * 比例尺探險學院 - 25 題分關卡互動測驗遊戲（13 題輸入數字 + 12 題選擇題）
+         * 比例尺探險學院 - 25 題分關卡互動測驗遊戲（13 題輸入數字 + 12 題選擇題，每題 2 次作答機會）
          */
         (() => {
             // ================= 4 大關卡設定 =================
@@ -654,6 +649,21 @@
                             <text x="55" y="76" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="900">0</text>
                             <text x="135" y="76" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="900">10</text>
                             <text x="215" y="76" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="900">20</text>
+                            <text x="295" y="76" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="900">30 (m)</text>
+                        </svg>`;
+                    case 14: // 澎湖跨海大橋雙地圖
+                        return `
+                        <svg viewBox="0 0 440 125" class="w-full max-w-md h-auto">
+                            <rect x="15" y="15" width="180" height="95" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                            <text x="105" y="36" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="bold">甲地圖（1cm = 1km）</text>
+                            <line x1="40" y1="62" x2="170" y2="62" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                            <text x="105" y="88" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">跨海大橋圖上長 5 公分</text>
+                            <text x="220" y="68" text-anchor="middle" fill="#64748b" font-size="18" font-weight="bold">➔</text>
+                            <rect x="245" y="15" width="180" height="95" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                            <text x="335" y="36" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">乙地圖（1cm = 5km）</text>
+                            <line x1="315" y1="62" x2="355" y2="62" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                            <text x="335" y="88" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="900">乙地圖圖上長 = ？公分</text>
+                        </svg>`;
                     case 15: // 輕旅行美食地圖
                         return `
                         <svg viewBox="0 0 430 120" class="w-full max-w-md h-auto">
@@ -684,6 +694,33 @@
                             <text x="270" y="18" text-anchor="middle" fill="#92400e" font-size="11" font-weight="bold">6cm</text>
                             <text x="348" y="69" text-anchor="middle" fill="#92400e" font-size="11" font-weight="bold">4cm</text>
                             <text x="270" y="124" text-anchor="middle" fill="#b45309" font-size="11" font-weight="bold">2 倍放大圖（可排幾個原圖？）</text>
+                        </svg>`;
+                    case 24: // 籃球場實際面積計算
+                        return `
+                        <svg viewBox="0 0 430 125" class="w-full max-w-md h-auto">
+                            <rect x="115" y="28" width="168" height="72" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
+                            <line x1="199" y1="28" x2="199" y2="100" stroke="#ea580c" stroke-width="1.5"/>
+                            <circle cx="199" cy="64" r="14" fill="none" stroke="#ea580c" stroke-width="1.5"/>
+                            <text x="199" y="20" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="bold">圖上長 2.8 公分</text>
+                            <text x="292" y="68" text-anchor="start" fill="#9a3412" font-size="12" font-weight="bold">圖上寬 1.5 公分</text>
+                            <text x="199" y="116" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="bold">比例尺 1 : 1000（先換成實際公尺再相乘）</text>
+                        </svg>`;
+                    case 25: // 摩天輪繞行一圈
+                        return `
+                        <svg viewBox="0 0 400 135" class="w-full max-w-sm h-auto">
+                            <circle cx="140" cy="65" r="46" fill="#f0f9ff" stroke="#0284c7" stroke-width="3"/>
+                            <line x1="94" y1="65" x2="186" y2="65" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 3"/>
+                            <line x1="140" y1="19" x2="140" y2="111" stroke="#38bdf8" stroke-width="1.5"/>
+                            <polygon points="140,65 115,122 165,122" fill="none" stroke="#64748b" stroke-width="2.5"/>
+                            <text x="140" y="58" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="900">圖上直徑 5cm</text>
+                            <text x="285" y="55" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">比例尺 1 : 2000</text>
+                            <text x="285" y="78" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">圓周長 ＝ 實際直徑 × 3.14</text>
+                        </svg>`;
+                    default:
+                        return '';
+                }
+            }
+
             // ================= 嚴格 25 題題庫（12 題選擇題 + 13 題輸入數字作答，含專屬試錯小提示） =================
             const QUESTIONS = [
                 // ---------- 第一關：暖身偵查站（3 選擇 + 3 數字 = 6 題） ----------
@@ -996,10 +1033,150 @@
             // ================= 遊戲狀態 =================
             const MAX_ATTEMPTS = 2; // 每題共有 2 次作答機會（第 1 次答錯給予提示，第 2 次答錯直接公布答案）
             const state = {
-// ... existing code ... -->
+                mode: 'all', // 'all', 'num', 'mcq', 'single', 'wrong'
+                activeQuestions: [],
+                currentIndex: 0,
+                score: 0,
+                combo: 0,
+                maxCombo: 0,
+                records: [],
+                answeredCurrent: false,
+                currentAttempts: 0,
+                triedAnswers: [],
+                soundEnabled: true
+            };
+
+            // ================= Web Audio API 音效合成 =================
+            let audioCtx = null;
+            function playTone(freq, duration, type = 'triangle', delay = 0, vol = 0.14) {
+                if (!state.soundEnabled) return;
+                try {
+                    if (!audioCtx) {
+                        const AC = window.AudioContext || window.webkitAudioContext;
+                        if (AC) audioCtx = new AC();
+                    }
+                    if (!audioCtx) return;
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                    gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(audioCtx.currentTime + delay);
+                    osc.stop(audioCtx.currentTime + delay + duration);
+                } catch (_) {}
+            }
+
+            const SFX = {
+                click: () => playTone(520, 0.07, 'triangle', 0, 0.09),
+                retryWarn: () => {
+                    playTone(392.00, 0.12, 'triangle', 0, 0.13);
+                    playTone(329.63, 0.18, 'triangle', 0.1, 0.13);
+                },
+                correct: (combo) => {
+                    const boost = Math.min(combo, 6) * 25;
+                    playTone(523.25 + boost, 0.12, 'triangle', 0, 0.15);
+                    playTone(659.25 + boost, 0.22, 'triangle', 0.09, 0.16);
+                },
+                wrong: () => {
+                    playTone(230, 0.15, 'sawtooth', 0, 0.11);
+                    playTone(185, 0.24, 'sawtooth', 0.12, 0.11);
+                },
+                stageClear: () => {
+                    [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 0.2, 'triangle', i * 0.1, 0.15));
+                },
+                victory: () => {
+                    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.28, 'triangle', i * 0.12, 0.17));
+                }
+            };
+
+            // ================= 畫面切換與輔助函式 =================
+            const screens = {
+                start: document.getElementById('screen-start'),
+                quiz: document.getElementById('screen-quiz'),
+                clear: document.getElementById('screen-stage-clear'),
+                report: document.getElementById('screen-report')
+            };
+            const quizHeader = document.getElementById('quiz-header');
+
+            function showScreen(name) {
+                Object.values(screens).forEach(el => el.classList.add('hidden'));
+                screens[name].classList.remove('hidden');
+                if (name === 'quiz') {
+                    quizHeader.classList.remove('hidden');
+                } else {
+                    quizHeader.classList.add('hidden');
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // 數字輸入標準化解析（全形轉半形、去空白與常見單位）
+            function parseNumericInput(raw) {
+                if (!raw) return NaN;
+                const half = raw.replace(/[０-９．－]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+                const cleaned = half.replace(/[,，\s]|公尺|公分|平方公尺|平方公分|公里|度|倍/g, '');
+                if (!cleaned || !/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+                return parseFloat(cleaned);
+            }
+
+            // ================= 啟動測驗 =================
+            function startQuiz(mode, stageNum = null) {
+                SFX.click();
+                state.mode = mode;
+                state.currentIndex = 0;
+                state.score = 0;
+                state.combo = 0;
+                state.maxCombo = 0;
+
+                if (mode === 'all') {
+                    state.activeQuestions = [...QUESTIONS];
+                } else if (mode === 'num') {
+                    state.activeQuestions = QUESTIONS.filter(q => q.type === 'num');
+                } else if (mode === 'mcq') {
+                    state.activeQuestions = QUESTIONS.filter(q => q.type === 'mcq');
+                } else if (mode === 'single') {
+                    state.activeQuestions = QUESTIONS.filter(q => q.stage === stageNum);
+                } else if (mode === 'wrong') {
+                    const wrongQs = state.records.filter(r => !r.isCorrect).map(r => r.question);
+                    state.activeQuestions = wrongQs.length > 0 ? wrongQs : [...QUESTIONS];
+                }
+
+                state.records = [];
+                updateHeaderHUD();
+                showScreen('quiz');
+                renderQuestion();
+            }
+
+            function updateHeaderHUD() {
+                const q = state.activeQuestions[state.currentIndex];
+                const total = state.activeQuestions.length;
+                const stageInfo = STAGES[q.stage];
+
+                document.getElementById('header-stage-badge').textContent = `${stageInfo.icon} ${stageInfo.name}`;
+                document.getElementById('header-progress-text').textContent = `第 ${state.currentIndex + 1} / ${total} 題`;
+                document.getElementById('score-display').textContent = state.score;
+
+                const pct = Math.round(((state.currentIndex + (state.answeredCurrent ? 1 : 0)) / total) * 100);
+                document.getElementById('progress-bar').style.width = `${Math.max(4, pct)}%`;
+
+                const comboBadge = document.getElementById('combo-badge');
+                if (state.combo >= 2) {
+                    comboBadge.classList.remove('hidden');
+                    comboBadge.classList.add('inline-flex');
+                    document.getElementById('combo-text').textContent = `${state.combo} 連勝`;
+                } else {
+                    comboBadge.classList.add('hidden');
+                    comboBadge.classList.remove('inline-flex');
+                }
+            }
+
             // ================= 更新剩餘作答機會指示器（2 顆能量盾牌） =================
             function updateAttemptIndicator() {
-                const remaining = Math.max(0, MAX_ATTEMPTS - state.currentAttempts); // 2 -> 1 -> 0
+                const remaining = Math.max(0, MAX_ATTEMPTS - state.currentAttempts);
                 const shieldsEl = document.getElementById('attempt-shields');
                 const labelEl = document.getElementById('attempt-label');
                 const boxEl = document.getElementById('attempt-indicator');
@@ -1035,7 +1212,7 @@
             }
 
             // ================= 顯示第 1 次答錯時的試錯提醒橫幅（不公布答案） =================
-            function showRetryBanner(attemptNum, hintText) {
+            function showRetryBanner(hintText) {
                 const banner = document.getElementById('retry-banner');
                 const titleEl = document.getElementById('retry-banner-title');
                 const badgeEl = document.getElementById('retry-banner-badge');
@@ -1049,7 +1226,6 @@
                 badgeEl.textContent = '剩餘 1 / 2 次機會';
                 badgeEl.classList.add('bg-rose-200', 'text-rose-900');
 
-                // 強制重新觸發震動動畫
                 void banner.offsetWidth;
                 banner.classList.add('animate-shake');
 
@@ -1066,7 +1242,6 @@
                 updateHeaderHUD();
                 updateAttemptIndicator();
 
-                // 隱藏試錯提醒橫幅與最終解析卡
                 document.getElementById('retry-banner').classList.add('hidden');
                 document.getElementById('feedback-panel').classList.add('hidden');
 
@@ -1100,7 +1275,6 @@
                 const numBox = document.getElementById('num-box');
 
                 if (q.type === 'num') {
-                    // 顯示輸入數字作答區
                     grid.classList.add('hidden');
                     numBox.classList.remove('hidden');
                     document.getElementById('num-tried-box').classList.add('hidden');
@@ -1141,7 +1315,6 @@
 
                     setTimeout(() => numInput.focus(), 60);
                 } else {
-                    // 顯示四選一選項
                     numBox.classList.add('hidden');
                     grid.classList.remove('hidden');
                     grid.innerHTML = '';
@@ -1167,7 +1340,38 @@
                     });
                 }
             }
-            // ================= 處理選擇題作答（2 次試錯、第 3 次錯誤才公布答案） =================
+
+            // ================= 觸控數字小鍵盤互動 =================
+            document.querySelectorAll('#num-keypad .kp-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (state.answeredCurrent) return;
+                    SFX.click();
+                    const numInput = document.getElementById('num-input');
+                    const key = btn.dataset.key;
+                    if (key === 'bksp') {
+                        numInput.value = numInput.value.slice(0, -1);
+                    } else if (key === '.') {
+                        if (!numInput.value.includes('.')) {
+                            numInput.value = (numInput.value || '0') + '.';
+                        }
+                    } else {
+                        if (numInput.value.length < 10) {
+                            numInput.value += key;
+                        }
+                    }
+                    numInput.focus();
+                });
+            });
+
+            document.getElementById('num-clear-btn').addEventListener('click', () => {
+                if (state.answeredCurrent) return;
+                SFX.click();
+                const numInput = document.getElementById('num-input');
+                numInput.value = '';
+                numInput.focus();
+            });
+
+            // ================= 處理選擇題作答（2 次作答機會） =================
             function handleSelectOption(selectedKey) {
                 if (state.answeredCurrent) return;
                 if (state.triedAnswers.includes(selectedKey)) return;
@@ -1176,7 +1380,6 @@
                 const isCorrect = selectedKey === q.answer;
 
                 if (isCorrect) {
-                    // 答對了！（可能是第 1、2 或 3 次嘗試答對）
                     state.answeredCurrent = true;
                     const attemptUsed = state.currentAttempts + 1;
                     const earned = applyScoring(true, attemptUsed);
@@ -1196,7 +1399,6 @@
                     updateHeaderHUD();
                     updateAttemptIndicator();
 
-                    // 鎖定所有選項並標示正確答案
                     document.querySelectorAll('#options-grid .option-btn').forEach(btn => {
                         btn.disabled = true;
                         const key = btn.dataset.key;
@@ -1220,12 +1422,11 @@
                     return;
                 }
 
-                // 答錯了！累計錯誤次數
+                // 答錯了
                 state.currentAttempts++;
                 state.triedAnswers.push(selectedKey);
                 updateAttemptIndicator();
 
-                // 將該誤選按鈕標記為「❌ 第 N 次誤選」並鎖定不可重複點選
                 const clickedBtn = document.querySelector(`#options-grid .option-btn[data-key="${selectedKey}"]`);
                 if (clickedBtn) {
                     clickedBtn.disabled = true;
@@ -1242,11 +1443,9 @@
                 }
 
                 if (state.currentAttempts < MAX_ATTEMPTS) {
-                    // 第 1 次或第 2 次錯誤：不公布答案，顯示提示橫幅並允許繼續作答
                     SFX.retryWarn();
-                    showRetryBanner(state.currentAttempts, q.hint);
+                    showRetryBanner(q.hint);
                 } else {
-                    // 第 3 次錯誤：正式公布正確答案與完整詳解！
                     state.answeredCurrent = true;
                     const earned = applyScoring(false, MAX_ATTEMPTS);
 
@@ -1267,7 +1466,6 @@
                     updateHeaderHUD();
                     updateAttemptIndicator();
 
-                    // 鎖定所有剩餘選項並以綠色亮顯正確答案
                     document.querySelectorAll('#options-grid .option-btn').forEach(btn => {
                         btn.disabled = true;
                         const key = btn.dataset.key;
@@ -1291,7 +1489,7 @@
                 }
             }
 
-            // ================= 處理輸入數字作答送出（2 次試錯、防重複輸入、第 3 次錯才公布答案） =================
+            // ================= 處理輸入數字作答送出（2 次作答機會） =================
             document.getElementById('num-form').addEventListener('submit', (e) => {
                 e.preventDefault();
                 if (state.answeredCurrent) return;
@@ -1306,7 +1504,7 @@
                     return;
                 }
 
-                // 檢查是否重複輸入了先前試過的錯誤數字（友善提醒且不扣除試錯次數）
+                // 防止重複輸入剛試過的錯誤數字
                 const isDuplicate = state.triedAnswers.some(prev => Math.abs(prev - parsedVal) < 1e-6);
                 if (isDuplicate) {
                     SFX.click();
@@ -1328,7 +1526,6 @@
                     : (q.suffix ? `${parsedVal} ${q.suffix}` : `${parsedVal}`);
 
                 if (isCorrect) {
-                    // 答對了！
                     state.answeredCurrent = true;
                     const attemptUsed = state.currentAttempts + 1;
                     const earned = applyScoring(true, attemptUsed);
@@ -1352,28 +1549,26 @@
                     return;
                 }
 
-                // 答錯了！累計錯誤次數並記錄已嘗試數字
+                // 答錯了
                 state.currentAttempts++;
                 state.triedAnswers.push(parsedVal);
                 updateAttemptIndicator();
 
-                // 更新「已嘗試過的錯誤數字」清單
                 const triedBox = document.getElementById('num-tried-box');
                 const triedList = document.getElementById('num-tried-list');
                 triedBox.classList.remove('hidden');
+                triedList.className = 'inline-flex flex-wrap items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-rose-800 bg-rose-100/90 border border-rose-300 px-3 py-1 rounded-xl';
                 const formattedList = state.triedAnswers.map(v => (q.prefix ? `${q.prefix} ${v}` : `${v}`)).join('、');
                 triedList.textContent = `❌ 已嘗試過的錯誤數字：${formattedList}`;
 
                 if (state.currentAttempts < MAX_ATTEMPTS) {
-                    // 第 1 次或第 2 次錯誤：清空輸入框讓學生重新輸入，顯示提示橫幅
                     SFX.retryWarn();
-                    showRetryBanner(state.currentAttempts, q.hint);
+                    showRetryBanner(q.hint);
                     numInput.value = '';
                     numInput.classList.add('border-rose-500', 'animate-shake');
                     setTimeout(() => numInput.classList.remove('border-rose-500', 'animate-shake'), 400);
                     numInput.focus();
                 } else {
-                    // 第 3 次錯誤：鎖定輸入框，正式公布正確答案與完整詳解！
                     state.answeredCurrent = true;
                     const earned = applyScoring(false, MAX_ATTEMPTS);
 
@@ -1416,20 +1611,12 @@
                     numInput.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
                 } else {
                     numInput.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900', 'animate-shake');
-                    // 在輸入框下方以綠色醒目卡片公布正確答案
                     const triedList = document.getElementById('num-tried-list');
                     triedList.className = 'inline-flex flex-wrap items-center justify-center gap-1.5 text-sm sm:text-base font-black text-emerald-900 bg-emerald-100 border-2 border-emerald-400 px-3.5 py-1.5 rounded-xl';
                     triedList.textContent = `✅ 正確答案：${displayAnswer}`;
                 }
             }
 
-            // ================= 階梯式鼓勵計分（一次答對 4 分、第 2 次 3 分、第 3 次 2 分） =================
-            function applyScoring(isCorrect, attemptsUsed) {
-                if (isCorrect) {
-                    let earned = 4;
-                    if (attemptsUsed === 1) {
-                        earned = 4;
-                        state.combo++;
             // ================= 階梯式鼓勵計分（一次答對 4 分、第 2 次答對 3 分、2 次皆錯 0 分） =================
             function applyScoring(isCorrect, attemptsUsed) {
                 if (isCorrect) {
@@ -1440,7 +1627,7 @@
                         if (state.combo > state.maxCombo) state.maxCombo = state.combo;
                     } else {
                         earned = 3;
-                        state.combo = 0; // 使用第 2 次作答機會後連勝重置
+                        state.combo = 0;
                     }
                     state.score += earned;
                     SFX.correct(state.combo);
@@ -1482,7 +1669,6 @@
 
                 fbExp.textContent = explanation;
 
-                // 設定「下一題」按鈕文字（全關卡模式下每關結束顯示結算）
                 const isLast = state.currentIndex === state.activeQuestions.length - 1;
                 const currentStage = state.activeQuestions[state.currentIndex].stage;
                 const nextStage = !isLast ? state.activeQuestions[state.currentIndex + 1].stage : null;
@@ -1508,7 +1694,6 @@
                     return;
                 }
 
-                // 全關卡模式下每當跨越關卡編號時進入關卡結算過場
                 const currentStage = state.activeQuestions[state.currentIndex].stage;
                 const nextStage = state.activeQuestions[state.currentIndex + 1].stage;
                 if (state.mode === 'all' && currentStage !== nextStage) {
@@ -1561,7 +1746,6 @@
                 const correctQ = state.records.filter(r => r.isCorrect).length;
                 const wrongRecords = state.records.filter(r => !r.isCorrect);
 
-                // 統計試錯表現
                 const firstTryCount = state.records.filter(r => r.isCorrect && r.attemptsUsed === 1).length;
                 const retryPassCount = state.records.filter(r => r.isCorrect && r.attemptsUsed > 1).length;
                 const failedCount = wrongRecords.length;
@@ -1575,7 +1759,6 @@
                 document.getElementById('rep-retry-pass').textContent = `${retryPassCount} 題`;
                 document.getElementById('rep-failed').textContent = `${failedCount} 題`;
 
-                // 標題依模式調整
                 if (state.mode === 'single') {
                     const st = STAGES[state.activeQuestions[0].stage];
                     document.getElementById('report-title').textContent = `🏅 ${st.shortName}・特訓戰報`;
@@ -1589,7 +1772,7 @@
                     document.getElementById('report-title').textContent = '🏆 比例尺探險大師認證';
                 }
 
-                // 題型得分對照（13 題輸入數字 vs 12 題選擇題）
+                // 題型得分對照
                 const typeGrid = document.getElementById('type-breakdown-grid');
                 typeGrid.innerHTML = '';
                 const numRecs = state.records.filter(r => r.question.type === 'num');
